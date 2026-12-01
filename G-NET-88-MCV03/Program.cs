@@ -1,3 +1,4 @@
+using G;
 using GymManagementSystemG02.Contexts;
 using GymManagementSystemG02.Repositories.Classes;
 using GymManagementSystemG02.Repositories.Interfaces;
@@ -24,8 +25,14 @@ namespace GymManagementSystemG02
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
+            //builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
             /////////////////////////////////////////////////
-            
+
 
 
 

@@ -73,6 +73,8 @@
 
  
     <script src="~/js/site.js"></script>
+        @await RenderSectionAsync("JS", required: false)
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
